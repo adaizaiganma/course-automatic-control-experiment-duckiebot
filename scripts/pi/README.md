@@ -50,6 +50,33 @@ Every `dt` seconds the program:
 
 `--sequence F1:8 0:1 B1:8` drives row `F1` for 8 s, stands for 1 s, then drives row `B1` for 8 s.
 
+## How to make your schedule file
+
+Work from top to bottom, because later numbers depend on earlier ones.
+
+1. **Copy the example** and set `robot` and `wall_side`.
+2. **Keep** `d_ref_m` 0.30, `dt` 0.06 and `stop_time` 0.5.
+3. **`dead_zone`:** for each wheel and direction, the duty at which it starts to turn, from your Experiment 2 data.
+4. **`duty_left`, `duty_right` of `F1`:** your Task 2 result.
+   The wheel away from the wall gets the base duty, and the wheel next to the wall gets base plus trim.
+5. **`speed`:** the mean of the two wheel speeds at these duties, from your wheel models.
+   Check it on the floor: robot speed (distance divided by time) = wheel radius × `speed`.
+6. **`kp`, `ki`, `kd`:** design them yourself for your plant, by root locus or frequency response.
+   The plant is G(s) = k (l s + v) / (s² (τ s + 1)), with k = r K / b, where r is the wheel radius, b the distance between the wheels, l how far the sensor is ahead of the axle, v the robot speed, and K and τ the motor's gain and time constant.
+   Require a phase margin of at least 45°, including about 90 ms of sensor delay.
+7. **`sim`:** your measured `wheel_radius`, `wheelbase`, `sensor_ahead` and `tau`, and each wheel's gain and dead zone.
+8. **Bonus rows:** choose three speeds each way, each at least 1.25 times the previous.
+   Each duty is speed / K plus the dead zone, negative when backward.
+   Scale the `F1` gains to the new speed as the task description shows, and start backward rows at about 1/4 of them.
+
+Then simulate, drive, and adjust one number at a time.
+
+```bash
+python3 straight_line_pi.py --schedule schedule_<ROBOT>.json --sequence F1:8 --simulate
+```
+
+The method and theory are in the [task description](../../doc/lecture_Nordling2026_Exp3And4/lecture-task-description.md).
+
 ## The scripts
 
 ### `hcsr04_test.py`: is the sensor working?
