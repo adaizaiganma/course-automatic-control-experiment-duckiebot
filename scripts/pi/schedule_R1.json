@@ -1,5 +1,5 @@
 {
-  "_comment": "Group 08, robot R1 (left m1, right m2). F1 feedforward from Experiment 3 Task 2 (base 0.60 on the right wheel, trim -0.021 on the left = wall-side wheel). Dead zones, gains and tau from Experiment 2. F1 PID gains from our root-locus design (zeta 0.7, Ts 4 s, poles -1.0 +- j1.02, v 0.26 m/s, k 19.3, 90 ms delay). Rows F2-B3 are still the R6 example (bonus only, not used in Task 3).",
+  "_comment": "Group 08, robot R1 (left m1, right m2). F1 feedforward from Experiment 3 Task 2 (base 0.60 on the right wheel, trim -0.021 on the left = wall-side wheel). Dead zones, gains and tau from Experiment 2. F1 PID gains, design 3: kp 2.0, ki 0.8, kd 1.4 (complex zeros -0.71 +- j0.24), v 0.275 m/s measured in run 03 (3.02 m in 11 s), phase margin 45-49 deg for k between 6 and 14, chosen by replaying the drift measured in run 02. Design 2 (kp 0.99, ki 0.25, kd 0.90) reached 34 mm in run 03. Earlier, design 2: zeros -0.7 and -0.4, Kd 0.90, for v about 0.30 m/s (estimated) and the wheel gain scaled to the floor speed (k about 10), 90 ms delay, phase margin 51 deg. Design 1 (kp 0.438, ki 0.094, kd 0.412) was too weak: run 02 of 2026-12-24 drifted to 357 mm. Rows F2-B3 are still the R6 example (bonus only, not used in Task 3).",
   "robot": "R1",
   "wall_side": "L",
   "d_ref_m": 0.3,
@@ -17,9 +17,9 @@
       "speed": 17.1,
       "duty_left": 0.579,
       "duty_right": 0.6,
-      "kp": 0.438,
-      "ki": 0.094,
-      "kd": 0.412
+      "kp": 2.0,
+      "ki": 0.8,
+      "kd": 1.4
     },
     {
       "name": "F2",
