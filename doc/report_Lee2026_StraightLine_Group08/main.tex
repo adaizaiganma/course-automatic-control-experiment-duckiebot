@@ -320,7 +320,32 @@ We therefore kept run 03 in the data, left it out of the comparison with Task 1,
 %   at -0.30 for the integral action, the other from the angle condition: -0.76;
 %   Kd from the magnitude condition. It used v = 0.26 m/s and k = 19.3 (air).
 % Designs 2 and 3: gains raised after testing; see the table.
-\todo{Requirements, why root locus, and each step of design 1: poles, zeros, angle condition, magnitude condition. Add your root-locus plot.}
+The robot must stay within \qty{20}{mm} of the reference over the last \qty{1.5}{m}, so it has to settle before that.
+We planned for a track of \qty{3}{m} and, at that time, a speed of \qty{0.26}{m/s}, which leaves about \qty{5.8}{s} for the first \qty{1.5}{m}.
+We therefore required a settling time of $T_\mathrm{s} = \qty{4}{s}$, a damping ratio of $\zeta = 0.7$ so that the robot swings little, and a phase margin of at least \ang{45} with the \qty{90}{ms} delay.
+
+Proportional control alone is not enough.
+Without delay, it stabilises this plant only if $l > v\tau$; here $l = \qty{0.060}{m}$ and $v\tau \approx \qty{0.057}{m}$, so there is almost no margin even before the delay is counted.
+The derivative term adds the missing damping, and the integral term removes the offset that a constant mismatch of the wheels would leave.
+
+We used the root locus because it shows directly where the closed-loop poles lie, and damping and settling time can be read from these positions.
+The steps of design 1 were:
+\begin{enumerate}
+  \item \textbf{Desired poles.} With $\zeta\omega_n = 4/T_\mathrm{s} = 1$ and $\zeta = 0.7$, $\omega_n = \qty{1.43}{rad/s}$ and $s_0 = -1.0 \pm \mathrm{j}1.02$.
+  \item \textbf{First zero.} A PID controller adds a pole at the origin and two zeros. We placed one zero at $-0.3$, close to the origin, so that the integral term acts slowly and disturbs the desired poles little.
+  \item \textbf{Second zero.} The angle condition requires the angles of all poles, zeros and the delay at $s_0$ to add up to \ang{180}. The second zero has to contribute \ang{103}, which places it at $-0.76$.
+  \item \textbf{Gain.} The magnitude condition $|C(s_0)\,G(s_0)| = 1$ gives $K_D = 0.412$, and from the zeros $K_P = K_D (0.76 + 0.3) = 0.438$ and $K_I = K_D \cdot 0.76 \cdot 0.3 = 0.094$.
+\end{enumerate}
+\Cref{fig:rootlocus} shows that the locus passes through the desired poles.
+The phase margin of this design was \ang{53}.
+A further closed-loop pole lies at $-0.28$, next to the zero at $-0.3$; it means that the integral term needs several seconds to act.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\columnwidth]{root_locus_design1.pdf}
+  \caption{Root locus of design 1 with the wheel gain measured in the air. The delay is drawn with a third-order Pad\'e approximation.}
+  \label{fig:rootlocus}
+\end{figure}
 
 \subsection{How the controller runs the PID}
 \label{sec:discrete}
