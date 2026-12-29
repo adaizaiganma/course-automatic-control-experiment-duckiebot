@@ -467,7 +467,16 @@ The simulation thus predicts the return well, but it leaves out the changing dri
 % ----------------------------------------------------------------------------
 \section{Discussion}
 \label{sec:discussion}
-\todo{Why the robot drifts: gain, dead zone, time constant and hysteresis of the two wheels, and what changes on the floor.}
+\paragraph{Why the robot drifts.}
+The two motors are of the same type but do not behave the same (\cref{tab:wheels}).
+Their dead zones differ, 0.32 on the left and 0.28 on the right, and so do their gains, 66.1 and \qty{53.4}{rad/s}.
+The two differences act against each other: the left wheel needs a higher duty to start, but its speed rises faster with the duty, and at duty 0.6 it is the faster wheel.
+A constant difference in speed turns the robot at a constant rate, so its distance from the straight line grows with the square of the distance travelled.
+
+The time constants, 219 and \qty{214}{ms}, are almost equal, so they are not the main cause.
+They also matter only while the wheels speed up: on the floor, a difference of \qty{5}{ms} turns the robot by less than \ang{1} in total, about \qty{1.4}{cm} of drift after \qty{1}{m}, against the \qty{14}{cm} we measured.
+The hysteresis of Experiment 2, where a turning wheel stops only at a lower duty than the one at which it starts, matters little here, because both duties stay well above the dead zone.
+On the floor the wheels carry a load, which lowers their speeds by different amounts, as Task 1 showed.
 
 \todo{Why the trim of Task 2 reduced the drift but did not remove it, and why feedback did.}
 
