@@ -136,12 +136,25 @@
 % ----------------------------------------------------------------------------
 \section{Introduction}
 \label{sec:introduction}
-\todo{2 paragraphs. Why does a robot with two equal motors not drive straight? What did Experiment 2 show? What do the three tasks test?}
+A Duckiebot is driven by two motors of the same type, one per wheel.
+If both get the same duty, one would expect the robot to drive straight.
+In Experiment 2, however, the two motors of our robot turned at different speeds at the same duty, so the robot should curve.
+The aim of Experiments 3 and 4 is to make the robot drive straight in spite of this difference, by closing a feedback loop with a PID controller.
+
+We approached this in three steps.
+In Task 1 both wheels got the same duty, to see how far the robot drifts.
+In Task 2 each wheel got its own duty, calculated from the wheel models of Experiment 2, still without feedback.
+In Task 3 an ultrasonic sensor measured the distance to a wall, and a PID controller \parencite{franklin2019FeedbackControlDynamic} used it to steer the robot.
+As a bonus, we extended the controller to other speeds and to driving backward.
 
 % ----------------------------------------------------------------------------
 \section{Setup}
 \label{sec:setup}
-\todo{1 paragraph: robot, sensor on the left side facing the wall, floor and wall material, and which scripts you ran.}
+We used the Duckiebot DB17 robot R1.
+An HC-SR04 ultrasonic sensor on its left side faced a straight wall, and the robot drove along the wall on a smooth tiled floor.
+% CHECK: floor and wall material.
+The scripts of the course ran on the Raspberry Pi of the robot: \texttt{wall\_experiment.py} for Tasks 1 and 2, and \texttt{straight\_line\_pi.py} for Task 3 and the bonus.
+We analysed the logs with \texttt{drift\_fit.py} and \texttt{check\_run.py}.
 \Cref{tab:setup} lists the settings and \cref{fig:sensor} shows the sensor.
 
 \begin{table}[htbp]
@@ -181,14 +194,24 @@
 % - Task 1 runs 01-03 and Task 2 run 01: raw readings below 250 mm dropped
 %   (13, 22, 25 and 13 readings), because the robot was never that close.
 % - Experiment 4: --min-valid-mm 200 from Task 3 run 02 on.
-\todo{How you measured the speed (video and tape measure). What the false short readings were, what you think caused them, and how you removed them.}
+For Tasks 1 and 2 we measured the speed from a video of Task 2 run 01, with marks on the floor every \qty{0.5}{m}.
+The robot drove at a steady \qty{0.30}{m/s}, with an uncertainty of about \qty{0.02}{m/s}, and we used this value for both tasks.
+For Task 3 we measured the distance with a tape measure: \qty{3.02}{m} in \qty{11}{s}, that is \qty{0.275}{m/s}.
+
+In some runs the sensor reported distances far shorter than the real one.
+In Task 1 and in Task 2 run 01, 13 to \qty{40}{\percent} of the readings while driving were between 160 and \qty{239}{mm}, although all other readings show it about \qty{290}{mm} or more from the wall.
+We removed the readings below \qty{250}{mm} from these four runs before the fits, because otherwise they would distort the fitted drift.
+In Experiment 4, readings of 114 to \qty{155}{mm} appeared, which stopped the first runs.
+They disappeared after we had adjusted the sensor, and from run 02 of Task 3 on the script ignored readings below \qty{200}{mm}.
+We think that the mounting of the sensor was not stable and that it picked up echoes from the floor.
+In Experiment 3 the tape measure on the floor may also have contributed, because the false readings stopped in the runs after we had removed it.
 
 % ----------------------------------------------------------------------------
 \section{Model}
 \label{sec:model}
 
 \Cref{tab:wheels} gives the wheel models of Experiment 2, measured with the wheels in the air.
-\todo{1 to 2 sentences: how $K$ was computed from the speed at duty 0.6.}
+The gain $K$ is the speed at duty 0.6 divided by the duty above the dead zone, $K = \omega(0.6)/(0.6 - u_\mathrm{dz})$.
 
 \begin{table}[htbp]
   \centering
@@ -214,7 +237,15 @@ From the steering correction $c$ to the measured distance, the plant is
 With the mean $K$ of the two wheels, $k = 19.3$ in the air.
 % On the floor the robot drove 0.275 m/s, not r*17.1 = 0.58 m/s, so the gain
 % was scaled by 0.275/0.58, which gives k = 9.2.
-\todo{Explain in your own words where the two integrators come from, what the zero at $-v/l$ means, and why $k$ is only about 9.2 on the floor.}
+The factor $1/s^2$ stands for two integrations.
+A difference between the wheel speeds turns the robot, so the heading angle accumulates.
+A heading angle that is not zero moves the robot sideways, so the distance accumulates as well.
+A small but constant difference between the wheels therefore gives a drift that grows faster and faster.
+
+The zero at $-v/l$ comes from the position of the sensor, a distance $l$ ahead of the axle: when the robot turns, the sensor moves sideways at once, before the axle does.
+
+On the floor the robot drove at \qty{0.275}{m/s}, whereas the wheel speeds measured in the air would give $0.034 \cdot 17.1 = \qty{0.58}{m/s}$.
+We assumed that the wheel gain falls by the same factor, which gives $k \approx 9.2$ on the floor.
 
 % ----------------------------------------------------------------------------
 \section{Task 1: the same duty on both wheels}
@@ -548,7 +579,11 @@ We could not separate these causes.
 % ----------------------------------------------------------------------------
 \section{Conclusions}
 \label{sec:conclusions}
-\todo{1 paragraph: the answer to the question in the introduction, with your main numbers.}
+With the same duty on both wheels, the robot drifted about \qty{14}{cm} to the right within \qty{1}{m}.
+Separate duties for the two wheels made the mismatch at least six times smaller, but could not react to changes during a run.
+With PID feedback, the robot stayed within \qty{20}{mm} of its line over the last \qty{1.5}{m} in all six runs with the final gains, also when it started about \qty{3}{cm} away from the line.
+The gains could not be taken from the model alone: the first design, based on wheel speeds measured in the air, was too weak on the floor, and only data from driving on the floor led to gains that worked.
+The model gives a starting point and shows which designs are stable, but the PID parameters have to be determined by experiment.
 
 \section*{AI use}
 % CHECK every sentence: it must be true when you hand in, and you must be able to
