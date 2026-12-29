@@ -223,7 +223,7 @@ In some runs the sensor reported distances far shorter than the real one.
 In Task 1 and in Task 2 run 01, 13 to \qty{40}{\percent} of the readings while driving were between 160 and \qty{239}{mm}, although all other readings show it about \qty{290}{mm} or more from the wall.
 We removed the readings below \qty{250}{mm} from these four runs before the fits, because otherwise they would distort the fitted drift.
 In Experiment 4, readings of 114 to \qty{155}{mm} appeared, which stopped the first runs.
-They disappeared after we had adjusted the sensor, and from run 02 of Task 3 on the script ignored readings below \qty{200}{mm}.
+They became rare after we had adjusted the sensor, and from run 02 of Task 3 on the script ignored readings below \qty{200}{mm}.
 We think that the mounting of the sensor was not stable and that it picked up echoes from the floor.
 
 % ----------------------------------------------------------------------------
@@ -302,7 +302,7 @@ The predicted mismatch is $m = (17.1 - 18.5)/17.8 = -0.079$, which gives a drift
   \end{tabular}
 \end{table}
 
-The robot curved to the right in all three runs, as predicted, but it drifted only about \qty{14}{cm} after \qty{1}{m} instead of \qty{37}{cm} (\cref{tab:task1}).
+The robot curved to the right in all three runs, as predicted, but it drifted only about \qty{14}{cm} after \qty{1}{m} instead of \qty{37}{cm} (\cref{fig:task1,tab:task1}).
 The three runs agree closely, so the difference is not caused by scatter between the runs.
 The prediction used wheel speeds measured in the air, where the wheels carry no load.
 On the floor the robot drove about \qty{0.30}{m/s}, which corresponds to a mean wheel speed of only \qty{8.8}{rad/s} instead of \qty{17.8}{rad/s}.
@@ -347,7 +347,7 @@ The formula chooses the left duty so that, according to the wheel models, both w
 
 % Run 03: with the start angle fitted too, it started 6.9 deg towards the wall
 % and m is +0.005.
-With these duties the robot drove almost straight.
+With these duties the robot drove almost straight (\cref{fig:task2}).
 In runs 01, 02 and 04, $|m|$ was at most 0.005, at least six times smaller than the 0.029 of Task 1 (\cref{tab:task2}), and the robot drove for the full \qty{6}{s}.
 
 Run 03 was different: the robot moved towards the wall from the start and stopped after \qty{4}{s}, when it was closer than \qty{150}{mm}.
@@ -370,7 +370,7 @@ We therefore kept run 03 in the data, left it out of the comparison with Task 1,
 % Designs 2 and 3: gains raised after testing; see the table.
 The robot must stay within \qty{20}{mm} of the reference over the last \qty{1.5}{m}, so it has to settle before that.
 We planned for a track of \qty{3}{m} and, at that time, a speed of \qty{0.26}{m/s}, which leaves about \qty{5.8}{s} for the first \qty{1.5}{m}.
-We therefore required a settling time of $T_\mathrm{s} = \qty{4}{s}$, a damping ratio of $\zeta = 0.7$ so that the robot swings little, and a phase margin of at least \ang{45} with the \qty{90}{ms} delay.
+We therefore required a settling time of $t_\mathrm{set} = \qty{4}{s}$, a damping ratio of $\zeta = 0.7$ so that the robot swings little, and a phase margin of at least \ang{45} with the \qty{90}{ms} delay.
 
 Proportional control alone is not enough.
 Without delay, it stabilises this plant only if $l > v\tau$; here $l = \qty{0.060}{m}$ and $v\tau \approx \qty{0.057}{m}$, so there is almost no margin even before the delay is counted.
@@ -379,7 +379,7 @@ The derivative term adds the missing damping, and the integral term removes the 
 We used the root locus because it shows directly where the closed-loop poles lie, and damping and settling time can be read from these positions.
 The steps of design 1 were:
 \begin{enumerate}
-  \item \textbf{Desired poles.} With $\zeta\omega_n = 4/T_\mathrm{s} = 1$ and $\zeta = 0.7$, $\omega_n = \qty{1.43}{rad/s}$ and $s_0 = -1.0 \pm \mathrm{j}1.02$.
+  \item \textbf{Desired poles.} With $\zeta\omega_n = 4/t_\mathrm{set} = 1$ and $\zeta = 0.7$, $\omega_n = \qty{1.43}{rad/s}$ and $s_0 = -1.0 \pm \mathrm{j}1.02$.
   \item \textbf{First zero.} A PID controller adds a pole at the origin and two zeros. We placed one zero at $-0.3$, close to the origin, so that the integral term acts slowly and disturbs the desired poles little.
   \item \textbf{Second zero.} The angle condition requires the angles of all poles, zeros and the delay at $s_0$ to add up to \ang{180}. The second zero has to contribute \ang{103}, which places it at $-0.76$.
   \item \textbf{Gain.} The magnitude condition $|C(s_0)\,G(s_0)| = 1$ gives $K_D = 0.412$, and from the zeros $K_P = K_D (0.76 + 0.3) = 0.438$ and $K_I = K_D \cdot 0.76 \cdot 0.3 = 0.094$.
@@ -448,6 +448,7 @@ Run 04 shows that this does not prevent every overshoot: while the right wheel s
   \label{fig:design1}
 \end{figure}
 
+\Cref{tab:iterations} lists every iteration.
 Design 1 kept the robot near \qty{300}{mm} for about \qty{5}{s}, but then the robot drifted away from the wall, up to \qty{357}{mm} (\cref{fig:design1}).
 The controller steered in the right direction, but too weakly to stop the drift.
 We had designed it with the wheel gain measured in the air, $k = 19.3$, whereas on the floor the robot drove at only about half the speed expected from it, so we estimate $k \approx 9.2$.
@@ -499,16 +500,23 @@ We did not find the cause; a loose motor wire is possible.
   \end{tabular}
 \end{table}
 
-With the final gains, all six runs met the requirement (\cref{tab:task3}).
+With the final gains, all six runs met the requirement (\cref{tab:task3}); \cref{fig:final} shows one of them.
 
 The runs from the offset start show how the controller corrects an initial error.
 In offset run 02 (\cref{fig:offset}), the robot started at \qty{336}{mm} and was back within \qty{20}{mm} of the reference after about \qty{0.7}{s}.
 It overshot to about \qty{290}{mm}, that is by \qty{10}{mm}, and did not leave the band again.
 The other two offset runs behaved alike: they returned within \qty{0.9}{s} and overshot by up to \qty{13}{mm}.
 
-We compared this with five runs of the course simulator, started \qty{36}{mm} from the reference, with different sensor noise.
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\columnwidth]{offset_comparison.pdf}
+  \caption{Start about \qty{3}{cm} too far from the wall: the three robot runs and the simulator with the same gains.}
+  \label{fig:comparison}
+\end{figure}
+
+\Cref{fig:comparison} compares this with five runs of the course simulator, started \qty{36}{mm} from the reference, with different sensor noise, and one run without noise.
 We scaled the wheel gains in the simulator so that the simulated robot drove at the measured \qty{0.275}{m/s}.
-Four of the five simulated robots returned to the band after 0.5 to \qty{0.6}{s} and one touched its lower edge again until \qty{1.9}{s}; they overshot by 13 to \qty{20}{mm}.
+Four of the five simulated robots with noise returned to the band after 0.5 to \qty{0.6}{s} and one touched its lower edge again until \qty{1.9}{s}; they overshot by 13 to \qty{20}{mm}.
 Their largest error over the last \qty{1.5}{m} was 10 to \qty{13}{mm}, against 10 to \qty{18}{mm} on the robot.
 The simulation thus predicts the return well, but it leaves out the changing drift of the real robot.
 
@@ -542,8 +550,39 @@ Fourth, it assumes that both wheels always follow their duty, which was not true
 Feedback can compensate the first two, if the gains are high enough, but not a sensor that sees the wrong distance or a wheel that does not turn.
 
 % ----------------------------------------------------------------------------
-\section{Bonus: more speeds and switching}
+\section{Bonus: speeds and switching}
 \label{sec:bonus}
+\begin{table*}[tb]
+  \centering
+  \caption{Bonus runs that passed, with the schedule row each run used. F2 is the speed of Task 3. The limits are \qty{20}{mm} over the last \qty{1.5}{m} and \qty{30}{mm} in the \qty{2}{s} after a change.}
+  \label{tab:bonus}
+  \small
+  \begin{tabular}{@{}llcccccccc@{}}
+    \toprule
+    Item & Row & $v$ & Left & Right & $K_P$ & $K_I$ & $K_D$ & Straight & Change \\
+         &     & (m/s) & duty & duty &     &       &       & (mm)     & (mm) \\
+    \midrule
+    Standstill, F2, standstill & F2 & 0.28 & 0.579 & 0.600 & 2.0 & 0.8 & 1.4 & 19.4 & 26.3 \\
+    Slow speed & F1 & 0.20 & 0.515 & 0.549 & 1.3 & 0.6 & 1.2 & 13.0 & -- \\
+    Fast speed & F3 & 0.44 & 0.733 & 0.797 & 2.0 & 0.8 & 1.6 & 15.5 & -- \\
+    F1, F2, F1 & F1 & 0.21 & 0.510 & 0.554 & 2.4 & 1.0 & 1.6 & 10.5, 9.9 & 8.4 \\
+               & F2 & 0.29 & 0.564 & 0.615 & 2.0 & 0.8 & 1.4 & 12.6 & 9.0 \\
+    Backward & B2 & $-0.23$ & $-0.548$ & $-0.612$ & 0.15 & 0.07 & 0.6 & 10.9 & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{figure*}[tb]
+  \centering
+  \includegraphics[width=0.48\textwidth]{check_R1_SW1_run01.pdf}\hfill
+  \includegraphics[width=0.48\textwidth]{check_R1_SW2_run05.pdf}\\[1ex]
+  \includegraphics[width=0.32\textwidth]{check_R1_F1slow_run01.pdf}\hfill
+  \includegraphics[width=0.32\textwidth]{check_R1_F3fast_run03.pdf}\hfill
+  \includegraphics[width=0.32\textwidth]{check_R1_B2_run02.pdf}
+  \caption{Logged distance and duties of the bonus runs in \cref{tab:bonus}. Top: standstill, F2, standstill (left) and F1, F2, F1 (right). Bottom: slow speed F1, fast speed F3, and backward B2.}
+  \label{fig:bonus}
+\end{figure*}
+
 % Claimed items: second and third forward speed 0.20, standstill 0.05,
 % switching between two forward speeds 0.10, first backward speed 0.15 = 0.50.
 % TO CONFIRM WITH THE TA: F1 is slower than the Task 3 speed (which is F2 here).
@@ -564,28 +603,9 @@ In the model, the zero moves from $-v/l$ into the right half-plane.
 A strong controller would react to this first, wrong signal, so the backward gains must be much smaller: $K_P = 0.15$ instead of 2.0.
 With such small gains the controller corrects slowly, and its phase margin of about \ang{37} is below the \ang{45} that we required for driving forward.
 
-\Cref{tab:bonus} lists the runs that met the limits.
+\Cref{tab:bonus} lists the runs that met the limits, and \cref{fig:bonus} shows their logged data.
 We claim the second and third forward speed, the first backward speed, the start from and stop to standstill, and switching between two forward speeds.
 
-\begin{table*}[tb]
-  \centering
-  \caption{Bonus runs that passed, with the schedule row each run used. F2 is the speed of Task 3. The limits are \qty{20}{mm} over the last \qty{1.5}{m} and \qty{30}{mm} in the \qty{2}{s} after a change.}
-  \label{tab:bonus}
-  \small
-  \begin{tabular}{@{}llcccccccc@{}}
-    \toprule
-    Item & Row & $v$ & Left & Right & $K_P$ & $K_I$ & $K_D$ & Straight & Change \\
-         &     & (m/s) & duty & duty &     &       &       & (mm)     & (mm) \\
-    \midrule
-    Standstill, F2, standstill & F2 & 0.28 & 0.579 & 0.600 & 2.0 & 0.8 & 1.4 & 19.4 & 26.3 \\
-    Slow speed & F1 & 0.20 & 0.515 & 0.549 & 1.3 & 0.6 & 1.2 & 13.0 & -- \\
-    Fast speed & F3 & 0.44 & 0.733 & 0.797 & 2.0 & 0.8 & 1.6 & 15.5 & -- \\
-    F1, F2, F1 & F1 & 0.21 & 0.510 & 0.554 & 2.4 & 1.0 & 1.6 & 10.5, 9.9 & 8.4 \\
-               & F2 & 0.29 & 0.564 & 0.615 & 2.0 & 0.8 & 1.4 & 12.6 & 9.0 \\
-    Backward & B2 & $-0.23$ & $-0.548$ & $-0.612$ & 0.15 & 0.07 & 0.6 & 10.9 & -- \\
-    \bottomrule
-  \end{tabular}
-\end{table*}
 
 % Failed: forward-backward-forward (changes within 23.4 mm, but the backward
 % part up to 43 mm); fast backward B3 (96 mm). B1 not tested.
@@ -609,8 +629,7 @@ The model gives a starting point and shows which designs are stable, but the PID
 We used the AI assistant Claude (Anthropic) in both lab sessions, in the analysis and for this report.
 In the lab, it installed the software on the robot, gave us the commands to run, and checked the data after each run.
 It calculated the Task 2 duties and the root-locus gains of design 1, and chose the later PID gains and the bonus schedule by simulation with our measured data.
-In the analysis, it found the false echoes, wrote the script that removes them and the script that draws the root locus, and measured the speed from our video.
-For the report, it set up the document and the tables, and it wrote the English text from our answers in Chinese and from the data.
+For the report, it set up the document and the tables, and it wrote the report from our answers and from the data.
 We ran the experiments, took the measurements, ran the fits, and interpreted the results.
 All authors have read and checked the report and take responsibility for it.
 
