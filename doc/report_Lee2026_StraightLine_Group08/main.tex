@@ -327,7 +327,25 @@ We therefore kept run 03 in the data, left it out of the comparison with Task 1,
 % Every 60 ms: median of the last 3 readings -> error -> P, sum for I,
 % difference for D -> correction limited -> integral stops while limited
 % (antiwindup by clamping) -> right wheel +c/2, left wheel -c/2.
-\todo{Explain in your own words: sampling, the 90 ms delay, the correction limit, and the antiwindup.}
+The controller runs once per sample, every $T_s = \qty{60}{ms}$.
+It first takes the median of the last three distance readings, because the newest reading alone may be a false echo.
+One false reading among three is removed in this way, but two in a row are not.
+The error is $e_n = d_n - d_\mathrm{ref}$, and the correction is
+\begin{equation}
+  c_n = K_P\, e_n + K_I\, T_s \sum_{j \le n} e_j + K_D\, \frac{e_n - e_{n-1}}{T_s} .
+  \label{eq:pid}
+\end{equation}
+The first term reacts to how far the robot is from the reference now, the second to the error accumulated so far, and the third to how fast the error is changing.
+Half of the correction is added to the right duty and half is subtracted from the left duty, so a positive correction turns the robot towards the wall.
+
+Holding the correction between two samples delays it by about $T_s/2$, and the median delays the distance by about one more sample.
+Together this is $1.5\,T_s = \qty{90}{ms}$, which we included in the design.
+
+The correction is limited to $|c| \le 0.518$, so that neither wheel falls into its dead zone or exceeds full duty.
+If the error lasts, the integral keeps growing and the correction with it, even when the robot cannot follow.
+The robot then overshoots when it starts to respond again.
+To reduce this windup, the controller stops adding to the integral while the correction is at its limit and the error would push it further.
+Run 04 shows that this does not prevent every overshoot: while the right wheel stood still the correction was mostly below its limit, so the integral kept growing, and when the robot steered again it came as close as \qty{235}{mm} to the wall.
 
 \subsection{Iterations}
 \label{sec:iterations}
