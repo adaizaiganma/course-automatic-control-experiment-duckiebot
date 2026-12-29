@@ -5,7 +5,7 @@ z1 follows from the angle condition and Kd from the magnitude condition at the d
 pole. The delay is exact there, and a third-order Pade approximation in the plot.
 
 Run from the repository folder:
-  .venv/Scripts/python.exe doc/report_Lee2026_StraightLine_Group08/plot_root_locus.py
+  .venv/Scripts/python.exe doc/report_Teh2026_StraightLine_Group08/plot_root_locus.py
 """
 from pathlib import Path
 

@@ -3,8 +3,8 @@
 %
 % Report of Group 08 on Experiments 3 and 4. Compile from the repository root:
 %
-%   latexmk -pdf -cd -outdir=../../build/report_Lee2026_StraightLine_Group08 \
-%     doc/report_Lee2026_StraightLine_Group08/main.tex
+%   latexmk -pdf -cd -outdir=../../build/report_Teh2026_StraightLine_Group08 \
+%     doc/report_Teh2026_StraightLine_Group08/main.tex
 %
 % Course policy on AI use: ask about one step at a time, write the text yourselves.
 % !TEX program = pdflatex
@@ -109,14 +109,12 @@
 \usepackage[style=iso]{datetime2}
 
 \title{Driving a Duckiebot on a Straight Line with PID Feedback}
-% TODO: order the names by falling contribution to Experiments 3 and 4. The
-% order below is the one of the Experiment 2 report. Members as in the group
-% list on Moodle of 2026-12-16. If the first author
-% changes, rename this folder too.
+% Order of falling contribution to Experiments 3 and 4, as the group decided.
+% Members as in the group list on Moodle of 2026-12-16.
 \author{%
-  Delon-Ern-Qi Lee\\ \small Student ID E14135332
-  \and
   Zi-Yu Teh\\ \small Student ID E14135065
+  \and
+  Delon-Ern-Qi Lee\\ \small Student ID E14135332
   \and
   Yu-Jun Huang\\ \small Student ID E14131249}
 \date{\small Group 08, Department of Mechanical Engineering,
@@ -128,7 +126,14 @@
 \maketitle
 
 \begin{abstract}
-\todo{Write this last. About 150 words: the problem, what you did in Tasks 1 to 3 and the bonus, the main numbers, the conclusion.}
+Two motors of the same type do not turn equally fast at the same duty, so a Duckiebot with equal duties on both wheels does not drive straight.
+We studied how to correct this in three steps, measuring the distance to a wall with an ultrasonic sensor.
+With a duty of 0.6 on both wheels, the robot drifted about \qty{14}{cm} to the right within \qty{1}{m}.
+Separate duties, calculated from models of the two wheels, made the mismatch at least six times smaller, but could not react to changes during a run.
+A PID controller designed with the root locus was too weak at first, because the model used wheel speeds measured in the air.
+After we had raised its gains with data from the floor, the robot stayed within \qty{20}{mm} of its line over the last \qty{1.5}{m} in all six runs.
+With gain scheduling it also drove at three forward speeds, switched between two of them, and drove backward at one speed.
+The model gives a starting point, but the gains had to be determined by experiment.
 \end{abstract}
 
 \tableofcontents
@@ -204,7 +209,6 @@ We removed the readings below \qty{250}{mm} from these four runs before the fits
 In Experiment 4, readings of 114 to \qty{155}{mm} appeared, which stopped the first runs.
 They disappeared after we had adjusted the sensor, and from run 02 of Task 3 on the script ignored readings below \qty{200}{mm}.
 We think that the mounting of the sensor was not stable and that it picked up echoes from the floor.
-In Experiment 3 the tape measure on the floor may also have contributed, because the false readings stopped in the runs after we had removed it.
 
 % ----------------------------------------------------------------------------
 \section{Model}
@@ -601,9 +605,9 @@ We ran the experiments, took the measurements and ran the fits.
 % Software, Validation, Visualization, Writing -- original draft,
 % Writing -- review & editing, Project administration.
 \begin{itemize}
-  \item Delon-Ern-Qi Lee: \todo{roles}
-  \item Zi-Yu Teh: \todo{roles}
-  \item Yu-Jun Huang: \todo{roles}
+  \item Zi-Yu Teh: Investigation (lead; led the lab sessions and ran the scripts on the robot), Data curation, Formal analysis, Writing -- original draft.
+  \item Delon-Ern-Qi Lee: Investigation (supporting; filming and measurements).
+  \item Yu-Jun Huang: Investigation (supporting; lead for the filming).
 \end{itemize}
 
 % Cite with \parencite{key} or \textcite{key}; the entries are in references.bib.
