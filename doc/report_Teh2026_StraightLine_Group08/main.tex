@@ -97,10 +97,6 @@
 % Figures are read from where the course scripts wrote them.
 \graphicspath{{../../results/figures/db17-r1-both-m1-m2/}{../../data/raw/db17-r1-both-m1-m2/}}
 
-% \todo marks what the group still has to write. The report is finished when
-% no red text is left in the PDF.
-\newcommand{\todo}[1]{\textcolor{red}{[TO WRITE: #1]}}
-
 \hypersetup{
     pdftitle={Driving a Duckiebot on a Straight Line with PID Feedback},
     pdfauthor={Group 08},
@@ -590,14 +586,13 @@ The gains could not be taken from the model alone: the first design, based on wh
 The model gives a starting point and shows which designs are stable, but the PID parameters have to be determined by experiment.
 
 \section*{AI use}
-% CHECK every sentence: it must be true when you hand in, and you must be able to
-% explain each step yourselves.
-We used the AI assistant Claude (Anthropic) during both lab sessions and the analysis.
-It installed the software on the robot, gave us the commands, and checked the data after each run.
-It calculated the Task 2 duties and the root-locus gains of design 1, chose the later PID gains and the bonus schedule by simulation with our measured data, found the false echoes, and wrote the script that removes them.
-It also measured the speed from the Task 2 video and set up this document with the tables.
-We ran the experiments, took the measurements and ran the fits.
-\todo{Add what else you used it for, such as correcting the English. State that all authors checked the report and take responsibility for it.}
+We used the AI assistant Claude (Anthropic) in both lab sessions, in the analysis and for this report.
+In the lab, it installed the software on the robot, gave us the commands to run, and checked the data after each run.
+It calculated the Task 2 duties and the root-locus gains of design 1, and chose the later PID gains and the bonus schedule by simulation with our measured data.
+In the analysis, it found the false echoes, wrote the script that removes them and the script that draws the root locus, and measured the speed from our video.
+For the report, it set up the document and the tables, and it wrote the English text from our answers in Chinese and from the data.
+We ran the experiments, took the measurements, ran the fits, and interpreted the results.
+All authors have read and checked the report and take responsibility for it.
 
 \section*{Contributions}
 \label{sec:contributions}
