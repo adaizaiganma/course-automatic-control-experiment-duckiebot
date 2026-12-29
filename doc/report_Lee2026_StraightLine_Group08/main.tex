@@ -271,7 +271,7 @@ The wheel away from the wall, the right one, got $u_\mathrm{far} = 0.60$, and th
   u_\mathrm{wall} = 0.32 + \frac{53.4}{66.1}\,(0.60 - 0.28) = 0.579 ,
 \end{equation}
 a trim of $-0.021$.
-\todo{Explain this formula in one sentence: what should be equal for the two wheels?}
+The formula chooses the left duty so that, according to the wheel models, both wheels turn at the same speed.
 
 \begin{figure}[htbp]
   \centering
@@ -299,7 +299,14 @@ a trim of $-0.021$.
 
 % Run 03: with the start angle fitted too, it started 6.9 deg towards the wall
 % and m is +0.005.
-\todo{How many times smaller is $|m|$ than in Task 1? What happened in run 03, and how do you know?}
+With these duties the robot drove almost straight.
+In runs 01, 02 and 04, $|m|$ was at most 0.005, at least six times smaller than the 0.029 of Task 1 (\cref{tab:task2}), and the robot drove for the full \qty{6}{s}.
+
+Run 03 was different: the robot moved towards the wall from the start and stopped after \qty{4}{s}, when it was closer than \qty{150}{mm}.
+The duties were the same as in the other three runs, which did not come near the wall, so the duties alone do not explain it.
+The distance fell almost linearly from the start, as expected when the robot is not placed parallel to the wall.
+When the start angle is fitted as well, run 03 gives an angle of about \ang{7} towards the wall and $m = +0.005$, similar in size to the other runs.
+We therefore kept run 03 in the data, left it out of the comparison with Task 1, and added run 04.
 
 % ----------------------------------------------------------------------------
 \section{Task 3: PID feedback}
