@@ -225,7 +225,9 @@ With the mean $K$ of the two wheels, $k = 19.3$ in the air.
 
 % Prediction written before the lab (prep-experiment3.md): m = -0.079, the robot
 % curves right, y(1 m) = -39 cm with b = 0.10 m; -37 cm with the measured b.
-\todo{Your prediction before the lab, and why the robot should curve right.}
+Before the lab, we predicted the drift from the wheel models in \cref{tab:wheels}.
+At duty 0.6 the left wheel is the faster one, so the robot should curve to the right, away from the wall.
+The predicted mismatch is $m = (17.1 - 18.5)/17.8 = -0.079$, which gives a drift of \qty{37}{cm} to the right after \qty{1}{m}.
 
 \begin{figure}[htbp]
   \centering
@@ -252,7 +254,13 @@ With the mean $K$ of the two wheels, $k = 19.3$ in the air.
   \end{tabular}
 \end{table}
 
-\todo{Compare \cref{tab:task1} with the prediction. The direction was right; why was the drift smaller?}
+The robot curved to the right in all three runs, as predicted, but it drifted only about \qty{14}{cm} after \qty{1}{m} instead of \qty{37}{cm} (\cref{tab:task1}).
+The three runs agree closely, so the difference is not caused by scatter between the runs.
+The prediction used wheel speeds measured in the air, where the wheels carry no load.
+On the floor the robot drove about \qty{0.30}{m/s}, which corresponds to a mean wheel speed of only \qty{8.8}{rad/s} instead of \qty{17.8}{rad/s}.
+If both wheels had slowed down by the same factor, $m$ would not have changed, because it is a ratio.
+The load must therefore have slowed the left wheel more than the right one.
+We did not measure the load on each wheel, so we cannot say why.
 
 % ----------------------------------------------------------------------------
 \section{Task 2: one duty per wheel}
