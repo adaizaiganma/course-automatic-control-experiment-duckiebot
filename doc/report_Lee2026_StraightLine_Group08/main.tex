@@ -499,7 +499,25 @@ Feedback can compensate the first two, if the gains are high enough, but not a s
 % Claimed items: second and third forward speed 0.20, standstill 0.05,
 % switching between two forward speeds 0.10, first backward speed 0.15 = 0.50.
 % TO CONFIRM WITH THE TA: F1 is slower than the Task 3 speed (which is F2 here).
-\todo{In your own words: gain scheduling, dead-zone compensation, and why driving backward is harder (the zero moves to the right half-plane).}
+One set of duties and gains does not suit every speed, because the motor does not respond in the same way at low and at high speed.
+In Experiment 2, raising the duty of the left wheel from 0 to 0.6 gave \qty{18.5}{rad/s}, but raising it further from 0.6 to 1.0 added only \qty{8.9}{rad/s}.
+The robot speed $v$, which sets the zero of the plant, changes as well.
+We therefore used gain scheduling: a table with one row per speed, each with its own duties and PID gains, and the controller loads the row of the speed that is asked for.
+When the speed changes, it also resets the integral, which had adapted to the old speed.
+
+The duties start from the dead-zone compensation $u = \omega^*/K + u_\mathrm{dz}$ for a wanted wheel speed $\omega^*$: the first part gives the speed and the second part overcomes the friction that keeps the wheel still.
+Above duty 0.6 we used the measured speeds at 0.6 and 1.0 instead, because the wheel gain is lower there.
+We then trimmed the duties by the mean correction that the PID controller had needed on the floor, and chose the gains by simulation with the drift we had measured.
+
+Driving backward is harder.
+The sensor is \qty{6}{cm} ahead of the axle, so when the robot drives forward and turns towards the wall, the sensor sees the change early.
+When it drives backward, the sensor trails the axle and first sees a change in the opposite direction.
+In the model, the zero moves from $-v/l$ into the right half-plane.
+A strong controller would react to this first, wrong signal, so the backward gains must be much smaller: $K_P = 0.15$ instead of 2.0.
+With such small gains the controller corrects slowly, and its phase margin of about \ang{37} is below the \ang{45} that we required for driving forward.
+
+\Cref{tab:bonus} lists the runs that met the limits.
+We claim the second and third forward speed, the first backward speed, the start from and stop to standstill, and switching between two forward speeds.
 
 \begin{table*}[tb]
   \centering
@@ -523,7 +541,12 @@ Feedback can compensate the first two, if the gains are high enough, but not a s
 
 % Failed: forward-backward-forward (changes within 23.4 mm, but the backward
 % part up to 43 mm); fast backward B3 (96 mm). B1 not tested.
-\todo{What limited you: the forward-backward runs and the fast backward run failed. Why?}
+We also tried to drive forward, backward and forward again, and to drive backward fast, but these runs failed.
+In the better forward--backward run the distance stayed within \qty{24}{mm} in the \qty{2}{s} after every change, but it deviated by up to \qty{43}{mm} during the backward part.
+The fast backward run deviated by up to \qty{96}{mm}.
+With the small backward gains, the result depends strongly on how well the duties of the two wheels are matched, and the duties that gave a straight line changed between the runs: after driving forward, the robot needed a smaller difference between the wheels than when it started from rest.
+The battery was partly discharged at the end of the session, and the right wheel had stopped twice before, so the motors may not have behaved the same during the whole session.
+We could not separate these causes.
 
 % ----------------------------------------------------------------------------
 \section{Conclusions}
