@@ -408,7 +408,18 @@ We did not find the cause; a loose motor wire is possible.
   \end{tabular}
 \end{table}
 
-\todo{Describe the response from the offset start: how fast did it come back, how far did it overshoot? Compare with the simulation.}
+With the final gains, all six runs met the requirement (\cref{tab:task3}).
+
+The runs from the offset start show how the controller corrects an initial error.
+In offset run 02 (\cref{fig:offset}), the robot started at \qty{336}{mm} and was back within \qty{20}{mm} of the reference after about \qty{0.7}{s}.
+It overshot to about \qty{290}{mm}, that is by \qty{10}{mm}, and did not leave the band again.
+The other two offset runs behaved alike: they returned within \qty{0.9}{s} and overshot by up to \qty{13}{mm}.
+
+We compared this with five runs of the course simulator, started \qty{36}{mm} from the reference, with different sensor noise.
+We scaled the wheel gains in the simulator so that the simulated robot drove at the measured \qty{0.275}{m/s}.
+Four of the five simulated robots returned to the band after 0.5 to \qty{0.6}{s} and one touched its lower edge again until \qty{1.9}{s}; they overshot by 13 to \qty{20}{mm}.
+Their largest error over the last \qty{1.5}{m} was 10 to \qty{13}{mm}, against 10 to \qty{18}{mm} on the robot.
+The simulation thus predicts the return well, but it leaves out the changing drift of the real robot.
 
 % ----------------------------------------------------------------------------
 \section{Discussion}
