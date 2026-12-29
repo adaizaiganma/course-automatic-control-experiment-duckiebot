@@ -104,6 +104,26 @@
 \usepackage[capitalise,noabbrev]{cleveref}
 \usepackage[style=iso]{datetime2}
 
+% Space between a table's caption and its top rule.
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+
+% Floats: fill pages with text before making a column of floats only, and keep
+% such a column together at the top instead of spreading it over the page.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\dblfloatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{14pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+
 \title{Driving a Duckiebot on a Straight Line with PID Feedback}
 % Order of falling contribution to Experiments 3 and 4, as the group decided.
 % Members as in the group list on Moodle of 2026-12-16.
@@ -158,7 +178,7 @@ The scripts of the course ran on the Raspberry Pi of the robot: \texttt{wall\_ex
 We analysed the logs with \texttt{drift\_fit.py} and \texttt{check\_run.py}.
 \Cref{tab:setup} lists the settings and \cref{fig:sensor} shows the sensor.
 
-\begin{table}[htbp]
+\begin{table}[tbp]
   \centering
   \caption{Robot and settings.}
   \label{tab:setup}
@@ -180,7 +200,7 @@ We analysed the logs with \texttt{drift\_fit.py} and \texttt{check\_run.py}.
   \end{tabular}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
   \centering
   \includegraphics[width=0.7\columnwidth]{R1_sensor_mounting_20261224.jpg}
   \caption{The ultrasonic sensor on the left side of robot R1 at the end of Experiment 4.}
@@ -213,7 +233,7 @@ We think that the mounting of the sensor was not stable and that it picked up ec
 \Cref{tab:wheels} gives the wheel models of Experiment 2, measured with the wheels in the air.
 The gain $K$ is the speed at duty 0.6 divided by the duty above the dead zone, $K = \omega(0.6)/(0.6 - u_\mathrm{dz})$.
 
-\begin{table}[htbp]
+\begin{table}[tbp]
   \centering
   \caption{Forward wheel models from Experiment 2.}
   \label{tab:wheels}
@@ -257,14 +277,14 @@ Before the lab, we predicted the drift from the wheel models in \cref{tab:wheels
 At duty 0.6 the left wheel is the faster one, so the robot should curve to the right, away from the wall.
 The predicted mismatch is $m = (17.1 - 18.5)/17.8 = -0.079$, which gives a drift of \qty{37}{cm} to the right after \qty{1}{m}.
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
   \centering
   \includegraphics[width=\columnwidth]{drift_R1_T1_clean.pdf}
   \caption{Task 1: distance to the wall against the distance travelled, with the fitted drift of each run. False echoes below \qty{250}{mm} are removed.}
   \label{fig:task1}
 \end{figure}
 
-\begin{table}[htbp]
+\begin{table}[tbp]
   \centering
   \caption{Task 1: mismatch $m = \Delta\omega/\bar\omega$ and drift after \qty{1}{m}. Negative means to the right, away from the wall.}
   \label{tab:task1}
@@ -301,14 +321,14 @@ The wheel away from the wall, the right one, got $u_\mathrm{far} = 0.60$, and th
 a trim of $-0.021$.
 The formula chooses the left duty so that, according to the wheel models, both wheels turn at the same speed.
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
   \centering
   \includegraphics[width=\columnwidth]{drift_R1_T2.pdf}
   \caption{Task 2: distance to the wall against the distance travelled, with the fitted drift of each run.}
   \label{fig:task2}
 \end{figure}
 
-\begin{table}[htbp]
+\begin{table}[tbp]
   \centering
   \caption{Task 2: result of each run. No key was pressed.}
   \label{tab:task2}
@@ -368,7 +388,7 @@ The steps of design 1 were:
 The phase margin of this design was \ang{53}.
 A further closed-loop pole lies at $-0.28$, next to the zero at $-0.3$; it means that the integral term needs several seconds to act.
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
   \centering
   \includegraphics[width=\columnwidth]{root_locus_design1.pdf}
   \caption{Root locus of design 1 with the wheel gain measured in the air. The delay is drawn with a third-order Pad\'e approximation.}
@@ -421,7 +441,7 @@ Run 04 shows that this does not prevent every overshoot: while the right wheel s
   \end{tabular}
 \end{table*}
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
   \centering
   \includegraphics[width=\columnwidth]{check_R1_T3_run02.pdf}
   \caption{Task 3, design 1 (run 02): the robot leaves the band of $\pm\qty{20}{mm}$ after about \qty{5}{s}.}
@@ -446,21 +466,21 @@ We did not find the cause; a loose motor wire is possible.
 \subsection{Result}
 \label{sec:result3}
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
   \centering
   \includegraphics[width=\columnwidth]{check_R1_T3_run07.pdf}
   \caption{Task 3, final gains (run 07), started at \qty{300}{mm}.}
   \label{fig:final}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
   \centering
   \includegraphics[width=\columnwidth]{check_R1_T3off_run02.pdf}
   \caption{Task 3, final gains, started about \qty{36}{mm} too far from the wall (offset run 02).}
   \label{fig:offset}
 \end{figure}
 
-\begin{table}[htbp]
+\begin{table}[tbp]
   \centering
   \caption{Task 3 with the final gains: largest error over the last \qty{1.5}{m}. The limit is \qty{20}{mm}.}
   \label{tab:task3}
