@@ -478,9 +478,20 @@ They also matter only while the wheels speed up: on the floor, a difference of \
 The hysteresis of Experiment 2, where a turning wheel stops only at a lower duty than the one at which it starts, matters little here, because both duties stay well above the dead zone.
 On the floor the wheels carry a load, which lowers their speeds by different amounts, as Task 1 showed.
 
-\todo{Why the trim of Task 2 reduced the drift but did not remove it, and why feedback did.}
+\paragraph{Why the trim was not enough.}
+The trim of Task 2 removed most of the drift, because it corrects the average difference between the wheels.
+But the duties are fixed: there is no feedback, so when the state of the robot changes, nothing adjusts them.
+In Task 2 run 02 the robot had moved about \qty{6}{cm} away from its line after \qty{6}{s}, although the duties were the same as in run 01.
+The PID controller measures the distance every \qty{60}{ms} and changes the duties whenever the robot leaves the line, so it does not need to know in advance how the robot will drift.
+In runs 06 to 08 it used the same feedforward duties as Task 2 and added a mean correction of about 0.02, which is the part that the trim had missed.
 
-\todo{Limits of the linear model: for example the wheel gain on the floor, changes during a run, the false echoes, and the right wheel that stopped.}
+\paragraph{Limits of the linear model.}
+The model $G(s)$ in \cref{eq:plant} differs from the real robot in four ways.
+First, its wheel gain was measured in the air, but on the floor the robot drove at about half the expected speed, which made design 1 too weak.
+Second, it assumes a constant mismatch of the wheels, whereas the drift changed during a run: in run 02 the robot left the line only after \qty{5}{s}.
+Third, it contains no false echoes. In the first runs of Task 3 they stopped the robot, although it was still near its line.
+Fourth, it assumes that both wheels always follow their duty, which was not true when the right wheel stopped in runs 04 and 05.
+Feedback can compensate the first two, if the gains are high enough, but not a sensor that sees the wrong distance or a wheel that does not turn.
 
 % ----------------------------------------------------------------------------
 \section{Bonus: more speeds and switching}
