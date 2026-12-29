@@ -357,7 +357,20 @@ We therefore kept run 03 in the data, left it out of the comparison with Task 1,
   \label{fig:design1}
 \end{figure}
 
-\todo{Why did design 1 fail although it was stable? Which wrong assumptions did it use (speed, wheel gain)? What did you change and why?}
+Design 1 kept the robot near \qty{300}{mm} for about \qty{5}{s}, but then the robot drifted away from the wall, up to \qty{357}{mm} (\cref{fig:design1}).
+The controller steered in the right direction, but too weakly to stop the drift.
+We had designed it with the wheel gain measured in the air, $k = 19.3$, whereas on the floor the robot drove at only about half the speed expected from it, so we estimate $k \approx 9.2$.
+The same gains then have only about half the effect, and the phase margin falls from \ang{53} in the design to \ang{39}, below the required \ang{45}.
+
+We therefore raised the gains.
+Design 2 used the lower wheel gain and reduced the largest error from \qty{57}{mm} to \qty{34}{mm}, which was still too much.
+For design 3, we estimated from run 02 how the drift had acted on the robot, simulated the same drift with higher gains, and chose gains that kept the simulated robot within the limit with a phase margin of at least \ang{45}.
+
+Runs 04 and 05 failed for another reason.
+We saw the right wheel stop while the robot was driving, although the log shows that the controller gave it a duty of 0.6 or more for most of that time.
+No controller can steer the robot with one wheel standing still, so we do not count these runs against the gains.
+When we tested the wheel in the air afterwards, it turned normally, and runs 06 to 08 passed with the same gains.
+We did not find the cause; a loose motor wire is possible.
 
 \subsection{Result}
 \label{sec:result3}
